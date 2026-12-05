@@ -276,7 +276,7 @@ w("- \"Vagueness\" and \"abstract claims\" partly measure the source. The skill 
   "post with no concrete detail can't fully pass these without breaking the fidelity rule. Read them alongside the "
   "fidelity table.")
 w("- The corpus is engagement-style LinkedIn content, so original scores are low by design. It is not a random sample of LinkedIn.")
-w(f"- Raw data: `benchmark/out/` (corpus, rewrites, per-text judgements with evidence, fidelity audit).")
+w("- The raw data (posts, rewrites, judgements and fidelity audit) is kept private and is not in this repo.")
 
 with open(os.path.join(ROOT, "results-technical.md"), "w") as f:
     f.write("\n".join(L) + "\n")

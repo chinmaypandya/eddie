@@ -175,6 +175,16 @@ You get your new post back. Eddie may also ask you one question. It does this wh
 
 You need Python 3 and the `claude` command line tool.
 
+The posts we tested on aren't in this repo. Use your own: put them in `benchmark/out/corpus.jsonl`, one post per line, like this:
+
+```json
+{"id": "p001", "subset": "A", "text": "Your LinkedIn post here."}
+```
+
+`subset` is any label you want to group posts by, such as long or short posts.
+
+Then run:
+
 ```bash
 cd benchmark
 python3 rewrite.py    # Eddie rewrites every post
@@ -189,7 +199,7 @@ If a step gets cut off, run it again. It picks up where it stopped.
 
 ```
 skills/eddie/SKILL.md          the skill
-benchmark/                     the test scripts and raw data
+benchmark/                     the test scripts
 benchmark/results-technical.md the full results
 ```
 

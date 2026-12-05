@@ -192,4 +192,4 @@ Original failed: Exaggerated claims / fake certainty, Abstract claims without su
 - Each text was judged once. Borderline classifiers (abstract claims, vagueness, guru ending) carry run-to-run noise.
 - "Vagueness" and "abstract claims" partly measure the source. The skill is told *not* to invent specifics, so a post with no concrete detail can't fully pass these without breaking the fidelity rule. Read them alongside the fidelity table.
 - The corpus is engagement-style LinkedIn content, so original scores are low by design. It is not a random sample of LinkedIn.
-- Raw data: `benchmark/out/` (corpus, rewrites, per-text judgements with evidence, fidelity audit).
+- The raw data (posts, rewrites, judgements and fidelity audit) is kept private and is not in this repo.

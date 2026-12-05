@@ -10,3 +10,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Benchmark raw data (kept locally, not published)
+benchmark/out/

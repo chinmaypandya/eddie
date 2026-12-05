@@ -1,6 +1,7 @@
 """Aggregate judgements, heuristics and fidelity audit into benchmark/results-technical.md."""
 import math
 import os
+import re
 import statistics as st
 from collections import Counter, defaultdict
 
@@ -44,6 +45,31 @@ def sign_test_p(wins, losses):
 
 def fmt_p(p):
     return "< 0.0001" if p < 1e-4 else f"{p:.4f}"
+
+
+NAME_OK = {"I", "I'm", "I've", "I'll", "I'd", "AI", "OK", "LinkedIn", "CEO", "CTO", "PR", "UI", "API", "AWS", "MVP"}
+
+
+def has_names(t):
+    """Strict check for people/company/product names, so reports never quote them.
+
+    Flags any capitalised or all-caps word that doesn't start a sentence (or line), any
+    sentence-initial possessive ("<Name>'s"), and any #Hashtag. Over-flags on purpose:
+    a flagged text is simply left out of the report's quotes and examples.
+    """
+    if re.search(r"#\w+", t):
+        return True
+    contractions = {"it", "that", "here", "what", "there", "let", "he", "she", "who", "where", "how", "today", "today’s"}
+    for m in re.findall(r"\b([A-Z]\w*)['’]s\b", t):
+        if m.lower() not in contractions:
+            return True
+    for sent in re.split(r"(?<=[.!?:;])\s+|\n+|[“\"'(]", t):
+        words = re.findall(r"[A-Za-z][\w'’.-]*", sent)
+        for w in words[1:]:
+            w = w.rstrip(".'’")
+            if w not in NAME_OK and (w[0].isupper() or (len(w) > 1 and w.isupper())):
+                return True
+    return False
 
 
 def block(t, limit=900):
@@ -182,8 +208,12 @@ if fids:
     w("")
     if inv:
         w("Sample invented details flagged by the auditor:\n")
-        for p in inv[:8]:
-            w(f"- `{p}`: " + "; ".join(fid[p]["invented_details"][:2]))
+        shown = 0
+        for p in inv:
+            details = [d for d in fid[p]["invented_details"] if not has_names(d)]
+            if details and shown < 8:
+                w(f"- `{p}`: " + "; ".join(details[:2]))
+                shown += 1
         w("")
 
 w("## Where the rewrites still fail\n")
@@ -194,7 +224,7 @@ for c in sorted(CIDS, key=lambda c: sum(J[(p, "rewrite")][c]["pass"] for p in id
     fails = [p for p in ids if not J[(p, "rewrite")][c]["pass"]]
     if not fails:
         continue
-    ev = [J[(p, "rewrite")][c]["evidence"].replace("|", "/").replace("\n", " ") for p in fails if J[(p, "rewrite")][c]["evidence"]]
+    ev = [J[(p, "rewrite")][c]["evidence"].replace("|", "/").replace("\n", " ") for p in fails if J[(p, "rewrite")][c]["evidence"] and not has_names(J[(p, "rewrite")][c]["evidence"])]
     w(f"| {NAME[c]} | {len(fails)} ({pct(len(fails), N)}) | {'; '.join(f'“{e}”' for e in ev[:2])} |")
 w("")
 
@@ -209,15 +239,18 @@ if reg:
     w("")
 
 w("## Examples\n")
+w("_Only posts with no names of people, companies or products are shown here._\n")
 gains = sorted(ids, key=lambda p: (sr[p] - so[p], -len(corpus[p]["text"])), reverse=True)
 picks = []
 for sub in sorted(by):
     for p in gains:
-        if corpus[p]["subset"] == sub and p not in picks and len(corpus[p]["text"]) < 1400:
+        if (corpus[p]["subset"] == sub and p not in picks and len(corpus[p]["text"]) < 1400
+                and not has_names(corpus[p]["text"]) and not has_names(rewrites[p]["rewrite"])):
             picks.append(p)
             break
-if reg:
-    picks.append(reg[0])
+nameless_reg = [p for p in reg if not has_names(corpus[p]["text"]) and not has_names(rewrites[p]["rewrite"])]
+if nameless_reg:
+    picks.append(nameless_reg[0])
 for p in picks:
     w(f"### `{p}` — {so[p]}/10 → {sr[p]}/10\n")
     failed = [NAME[c] for c in CIDS if not J[(p, "original")][c]["pass"]]

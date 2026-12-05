@@ -6,23 +6,45 @@ It cuts the hype, fake drama, emojis and the "Agree?" at the end. It keeps what 
 
 ## Before and after
 
-**Before** (3 / 10)
+**Before**
 
-> Everyone chases the new model. I went back to basics.
+> There's so much about writing on LinkedIn that nobody talks about.
 >
-> Naming, structure, error handling, testing. Nothing groundbreaking for a software engineer.
+> The overthinking before you hit publish.
 >
-> But basics are what the model gets wrong when left alone.
+> Reading the same sentence twenty times because maybe there's a better way to say it. Editing one word. Then changing it back five minutes later.
 >
-> And basics are what makes AI output maintainable.
+> You finally post it, close the app, and tell yourself you're not going to check the analytics.
 >
-> In 2025, basics are competitive advantage.
+> Ten minutes later you're back.
+>
+> You refresh to see if anyone liked it. Refresh again to see if anyone commented. Then you start comparing it to your last post that did well.
+>
+> For a long time, I thought every post had to outperform the previous one.
+>
+> That mindset made writing feel like a performance instead of a habit.
+>
+> Now I try to treat LinkedIn like a conversation.
+>
+> Some posts will resonate.
+>
+> Some won't.
+>
+> The important part is that I keep writing because the people who have reached out with opportunities, introductions, and kind messages didn't discover me because I wrote one perfect post.
+>
+> They discovered me because I kept showing up.
 
-**After** (10 / 10)
+**After**
 
-> While everyone chases the new model, I went back to basics: naming, structure, error handling, testing.
+> I can spend ages editing a LinkedIn post.
 >
-> Nothing groundbreaking for a software engineer. But these are what the model gets wrong when left alone, and they're what make AI output maintainable.
+> I'll read the same sentence 20 times, change one word, then change it back. I publish, close the app, and tell myself not to check the numbers.
+>
+> Ten minutes later, I'm refreshing the post.
+>
+> Then I compare it with the last one that did well and wonder why this one isn't doing the same.
+>
+> I'm trying to spend less time doing that. I still check the numbers, though.
 
 ## Results at a glance
 
